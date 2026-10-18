@@ -15,11 +15,10 @@ from scripts.variance_explanation_contract import (
     DriverKind,
     DriverStatus,
     ExplanationStatus,
-    Recurrence,
     Reconciliation,
+    Recurrence,
     VarianceExplanation,
 )
-
 
 _READING_PREFIXES = {
     ExplanationStatus.CONFIRMED: "Leitura confirmada",

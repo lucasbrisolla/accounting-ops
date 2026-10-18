@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import unittest
-import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -19,7 +18,6 @@ from scripts.variance_explanation_contract import (
     VarianceExplanation,
 )
 from scripts.variance_output_adapters import build_management_story, build_one_pager
-
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTER = ROOT / "CLAUDE.md"
@@ -76,7 +74,7 @@ class VarianceMigrationContractTests(unittest.TestCase):
 
     def test_deletion_equivalent_all_output_callers_require_the_canonical_decision(self):
         explanation = VarianceExplanation(
-            baseline=Baseline(actual=Decimal("120"), reference=Decimal("100"), reference_name="Budget"),
+            baseline=Baseline(actual=Decimal(120), reference=Decimal(100), reference_name="Budget"),
             materiality=Materiality(
                 decision_relevance="Muda a leitura de performance.",
                 decision_relevant=True,
@@ -85,7 +83,7 @@ class VarianceMigrationContractTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Serviços contratados",
-                    impact=Decimal("20"),
+                    impact=Decimal(20),
                     evidence=("Razão analítica",),
                     status=DriverStatus.CONFIRMED,
                     kind=DriverKind.OPERATIONAL,

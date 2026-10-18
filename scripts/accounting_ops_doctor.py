@@ -2,9 +2,8 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 import sys
-
+from pathlib import Path
 
 PRODUCT_ROOT = Path(__file__).resolve().parents[1]
 if str(PRODUCT_ROOT) not in sys.path:
@@ -15,13 +14,12 @@ from scripts.accounting_ops_product_contract import (
     DEFAULT_PRODUCT_CONTRACT,
     FindingCategory,
     ProductContractReport,
-    check_broken_references,
+    check_broken_references,  # noqa: F401 — compatibilidade com callers antigos
     check_product_contract,
-    check_surface_drift,
-    extract_doc_references,
-    normalize_markdown_target,
+    check_surface_drift,  # noqa: F401 — compatibilidade com callers antigos
+    extract_doc_references,  # noqa: F401 — compatibilidade com callers antigos
+    normalize_markdown_target,  # noqa: F401 — compatibilidade com callers antigos
 )
-
 
 # Aliases de compatibilidade para callers que importavam a superfície antiga.
 # A política continua definida exclusivamente no Product Contract.

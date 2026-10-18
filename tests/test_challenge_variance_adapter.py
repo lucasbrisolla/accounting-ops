@@ -15,11 +15,10 @@ from scripts.variance_explanation_contract import (
     DriverStatus,
     ExplanationStatus,
     Materiality,
-    Recurrence,
     Reconciliation,
+    Recurrence,
     VarianceExplanation,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 CHALLENGE_SKILL = ROOT / "skills" / "challenge-variance-explanation" / "SKILL.md"
@@ -28,12 +27,12 @@ CHALLENGE_SKILL = ROOT / "skills" / "challenge-variance-explanation" / "SKILL.md
 def confirmed_explanation() -> VarianceExplanation:
     return VarianceExplanation(
         baseline=Baseline(
-            actual=Decimal("120"),
-            reference=Decimal("100"),
+            actual=Decimal(120),
+            reference=Decimal(100),
             reference_name="Budget",
         ),
         materiality=Materiality(
-            absolute_threshold=Decimal("10"),
+            absolute_threshold=Decimal(10),
             decision_relevance="Pressiona a margem operacional.",
             decision_relevant=True,
         ),
@@ -41,13 +40,13 @@ def confirmed_explanation() -> VarianceExplanation:
         drivers=(
             Driver(
                 name="Volume de atividade",
-                impact=Decimal("8"),
+                impact=Decimal(8),
                 evidence=("Relatório operacional",),
                 status=DriverStatus.CONFIRMED,
             ),
             Driver(
                 name="Serviços contratados",
-                impact=Decimal("12"),
+                impact=Decimal(12),
                 evidence=("Razão analítica",),
                 status=DriverStatus.CONFIRMED,
             ),
@@ -90,12 +89,12 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
     def test_incomplete_explanation_surfaces_missing_evidence_and_validation(self):
         explanation = VarianceExplanation(
             baseline=Baseline(
-                actual=Decimal("130"),
-                reference=Decimal("110"),
+                actual=Decimal(130),
+                reference=Decimal(110),
                 reference_name="Forecast",
             ),
             materiality=Materiality(
-                percentage_threshold=Decimal("5"),
+                percentage_threshold=Decimal(5),
                 decision_relevance="Pode alterar o outlook.",
                 decision_relevant=True,
             ),
@@ -103,7 +102,7 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Frete urgente",
-                    impact=Decimal("12"),
+                    impact=Decimal(12),
                     evidence=("Relatório de expedições",),
                     status=DriverStatus.CONFIRMED,
                 ),
@@ -142,8 +141,8 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
     def test_competing_hypothesis_and_unreconciled_drivers_are_challenged(self):
         explanation = VarianceExplanation(
             baseline=Baseline(
-                actual=Decimal("120"),
-                reference=Decimal("100"),
+                actual=Decimal(120),
+                reference=Decimal(100),
                 reference_name="Budget",
             ),
             materiality=Materiality(
@@ -154,13 +153,13 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Custo de material",
-                    impact=Decimal("18"),
+                    impact=Decimal(18),
                     evidence=("Purchase price variance",),
                     status=DriverStatus.CONFIRMED,
                 ),
                 Driver(
                     name="Mix de produto",
-                    impact=Decimal("5"),
+                    impact=Decimal(5),
                     evidence=("Sinal preliminar de mix",),
                     status=DriverStatus.HYPOTHESIS,
                 ),
@@ -201,8 +200,8 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
     def test_confirmed_accounting_one_off_is_classified_without_false_fragility(self):
         explanation = VarianceExplanation(
             baseline=Baseline(
-                actual=Decimal("120"),
-                reference=Decimal("100"),
+                actual=Decimal(120),
+                reference=Decimal(100),
                 reference_name="Budget",
             ),
             materiality=Materiality(
@@ -213,7 +212,7 @@ class ChallengeVarianceAdapterTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Reclassificação contábil",
-                    impact=Decimal("20"),
+                    impact=Decimal(20),
                     evidence=("Memória de lançamento",),
                     status=DriverStatus.CONFIRMED,
                     kind=DriverKind.ACCOUNTING,

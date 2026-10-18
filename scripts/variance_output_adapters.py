@@ -19,11 +19,10 @@ from scripts.variance_explanation_contract import (
     DriverKind,
     DriverStatus,
     ExplanationStatus,
-    Recurrence,
     Reconciliation,
+    Recurrence,
     VarianceExplanation,
 )
-
 
 _STATUS_LABELS = {
     ExplanationStatus.CONFIRMED: "confirmada",

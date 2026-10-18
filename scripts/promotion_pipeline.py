@@ -8,11 +8,11 @@ Product Contract; este módulo concentra a decisão e seus invariantes.
 
 from __future__ import annotations
 
+import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
-import json
 from pathlib import Path
-from typing import Iterable
 
 from scripts.accounting_ops_product_contract import (
     ACCOUNTING_OPS_PRODUCT_CONTRACT,
@@ -20,7 +20,6 @@ from scripts.accounting_ops_product_contract import (
     PromotionDestination,
     PromotionPolicy,
 )
-
 
 PROMOTION_CONTRACT_VERSION = ACCOUNTING_OPS_PRODUCT_CONTRACT.version
 
@@ -177,7 +176,7 @@ class PromotionDecision:
         record: dict[str, object],
         *,
         required_fields: Iterable[str] | None = None,
-    ) -> "PromotionDecision":
+    ) -> PromotionDecision:
         if not isinstance(record, dict):
             raise PromotionRecordError("O registro de promoção precisa ser um objeto.")
         default_fields = (

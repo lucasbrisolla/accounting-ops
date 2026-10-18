@@ -23,7 +23,6 @@ from scripts.variance_output_adapters import (
     build_one_pager,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -35,13 +34,13 @@ def explanation_for_domain(
 ) -> VarianceExplanation:
     return VarianceExplanation(
         baseline=Baseline(
-            actual=Decimal("120"),
-            reference=Decimal("100"),
+            actual=Decimal(120),
+            reference=Decimal(100),
             reference_name=reference_name,
             unit="R$",
         ),
         materiality=Materiality(
-            absolute_threshold=Decimal("10"),
+            absolute_threshold=Decimal(10),
             decision_relevance=f"A variação de {domain} altera a decisão gerencial.",
             decision_relevant=True,
         ),
@@ -49,7 +48,7 @@ def explanation_for_domain(
         drivers=(
             Driver(
                 name=f"Driver de {domain}",
-                impact=Decimal("20"),
+                impact=Decimal(20),
                 evidence=(f"Evidência de {domain}",),
                 status=DriverStatus.CONFIRMED,
                 kind=kind,
@@ -71,13 +70,13 @@ def explanation_for_domain(
 def incomplete_accounting_explanation() -> VarianceExplanation:
     return VarianceExplanation(
         baseline=Baseline(
-            actual=Decimal("120"),
-            reference=Decimal("100"),
+            actual=Decimal(120),
+            reference=Decimal(100),
             reference_name="Forecast",
             unit="R$",
         ),
         materiality=Materiality(
-            percentage_threshold=Decimal("5"),
+            percentage_threshold=Decimal(5),
             decision_relevance="Pode alterar o outlook do trimestre.",
             decision_relevant=True,
         ),
@@ -85,7 +84,7 @@ def incomplete_accounting_explanation() -> VarianceExplanation:
         drivers=(
             Driver(
                 name="Reclassificação contábil",
-                impact=Decimal("12"),
+                impact=Decimal(12),
                 evidence=("Memória de lançamento",),
                 status=DriverStatus.CONFIRMED,
                 kind=DriverKind.ACCOUNTING,

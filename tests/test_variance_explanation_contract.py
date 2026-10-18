@@ -12,11 +12,10 @@ from scripts.variance_explanation_contract import (
     DriverStatus,
     ExplanationStatus,
     Materiality,
-    Recurrence,
     Reconciliation,
+    Recurrence,
     VarianceExplanation,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_MODULE = ROOT / "skills" / "explain-variance" / "SKILL.md"
@@ -26,14 +25,14 @@ class VarianceExplanationContractTests(unittest.TestCase):
     def test_actual_vs_budget_exposes_the_canonical_fields_and_reconciles(self):
         explanation = VarianceExplanation(
             baseline=Baseline(
-                actual=Decimal("120"),
-                reference=Decimal("100"),
+                actual=Decimal(120),
+                reference=Decimal(100),
                 reference_name="Budget",
                 unit="R$",
             ),
             materiality=Materiality(
-                absolute_threshold=Decimal("10"),
-                percentage_threshold=Decimal("5"),
+                absolute_threshold=Decimal(10),
+                percentage_threshold=Decimal(5),
                 decision_relevance="Pressiona a margem operacional.",
                 decision_relevant=True,
             ),
@@ -41,13 +40,13 @@ class VarianceExplanationContractTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Volume de atividade",
-                    impact=Decimal("8"),
+                    impact=Decimal(8),
                     evidence=("Relatório operacional mensal",),
                     status=DriverStatus.CONFIRMED,
                 ),
                 Driver(
                     name="Serviços contratados",
-                    impact=Decimal("12"),
+                    impact=Decimal(12),
                     evidence=("Razão analítica e contrato",),
                     status=DriverStatus.CONFIRMED,
                 ),
@@ -67,7 +66,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
 
         record = explanation.to_record()
 
-        self.assertEqual(explanation.baseline.variance, Decimal("20"))
+        self.assertEqual(explanation.baseline.variance, Decimal(20))
         self.assertEqual(explanation.baseline.variance_percent, Decimal("20.00"))
         self.assertTrue(explanation.is_material)
         self.assertEqual(explanation.reconciliation, Reconciliation.RECONCILED)
@@ -98,13 +97,13 @@ class VarianceExplanationContractTests(unittest.TestCase):
     def test_actual_vs_forecast_preserves_hypothesis_and_incomplete_reconciliation(self):
         explanation = VarianceExplanation(
             baseline=Baseline(
-                actual=Decimal("130"),
-                reference=Decimal("110"),
+                actual=Decimal(130),
+                reference=Decimal(110),
                 reference_name="Forecast",
                 unit="R$",
             ),
             materiality=Materiality(
-                percentage_threshold=Decimal("5"),
+                percentage_threshold=Decimal(5),
                 decision_relevance="Pode alterar o outlook do trimestre.",
                 decision_relevant=True,
             ),
@@ -112,7 +111,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
             drivers=(
                 Driver(
                     name="Frete urgente",
-                    impact=Decimal("12"),
+                    impact=Decimal(12),
                     evidence=("Relatório de expedições urgentes",),
                     status=DriverStatus.CONFIRMED,
                 ),
@@ -154,7 +153,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Driver(
                 name="Custo sem suporte",
-                impact=Decimal("10"),
+                impact=Decimal(10),
                 evidence=(),
                 status=DriverStatus.CONFIRMED,
             )
@@ -163,8 +162,8 @@ class VarianceExplanationContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             VarianceExplanation(
                 baseline=Baseline(
-                    actual=Decimal("120"),
-                    reference=Decimal("100"),
+                    actual=Decimal(120),
+                    reference=Decimal(100),
                     reference_name="Budget",
                 ),
                 materiality=Materiality(
@@ -175,7 +174,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
                 drivers=(
                     Driver(
                         name="Driver provável",
-                        impact=Decimal("20"),
+                        impact=Decimal(20),
                         evidence=("Sinal preliminar",),
                         status=DriverStatus.HYPOTHESIS,
                     ),
@@ -199,7 +198,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
 
         self.assertFalse(
             materiality.evaluate(
-                Baseline(actual=Decimal("120"), reference=Decimal("100"), reference_name="Budget")
+                Baseline(actual=Decimal(120), reference=Decimal(100), reference_name="Budget")
             )
         )
 
@@ -207,7 +206,7 @@ class VarianceExplanationContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Driver(
                 name="Hipótese sem base",
-                impact=Decimal("20"),
+                impact=Decimal(20),
                 evidence=(),
                 status=DriverStatus.HYPOTHESIS,
             )
@@ -224,20 +223,20 @@ class VarianceExplanationContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             VarianceExplanation(
                 baseline=Baseline(
-                    actual=Decimal("120"), reference=Decimal("100"), reference_name="Budget"
+                    actual=Decimal(120), reference=Decimal(100), reference_name="Budget"
                 ),
-                materiality=Materiality(absolute_threshold=Decimal("10")),
+                materiality=Materiality(absolute_threshold=Decimal(10)),
                 breakdown=("OPEX",),
                 drivers=(
                     Driver(
                         name="Volume",
-                        impact=Decimal("8"),
+                        impact=Decimal(8),
                         evidence=("Relatório operacional",),
                         status=DriverStatus.CONFIRMED,
                     ),
                     Driver(
                         name="Preço",
-                        impact=Decimal("12"),
+                        impact=Decimal(12),
                         evidence=("Relatório comercial",),
                         status=DriverStatus.CONFIRMED,
                     ),
@@ -253,14 +252,14 @@ class VarianceExplanationContractTests(unittest.TestCase):
     def test_timing_and_one_off_require_a_recurrence_detail(self):
         common = {
             "baseline": Baseline(
-                actual=Decimal("120"), reference=Decimal("100"), reference_name="Budget"
+                actual=Decimal(120), reference=Decimal(100), reference_name="Budget"
             ),
-            "materiality": Materiality(absolute_threshold=Decimal("10")),
+            "materiality": Materiality(absolute_threshold=Decimal(10)),
             "breakdown": ("OPEX",),
             "drivers": (
                 Driver(
                     name="Serviços contratados",
-                    impact=Decimal("20"),
+                    impact=Decimal(20),
                     evidence=("Razão analítica",),
                     status=DriverStatus.CONFIRMED,
                 ),
@@ -272,9 +271,8 @@ class VarianceExplanationContractTests(unittest.TestCase):
             "status": ExplanationStatus.CONFIRMED,
         }
         for recurrence in (Recurrence.TIMING, Recurrence.ONE_OFF):
-            with self.subTest(recurrence=recurrence):
-                with self.assertRaises(ValueError):
-                    VarianceExplanation(recurrence=recurrence, **common)
+            with self.subTest(recurrence=recurrence), self.assertRaises(ValueError):
+                VarianceExplanation(recurrence=recurrence, **common)
 
         explanation = VarianceExplanation(
             recurrence=Recurrence.TIMING,
@@ -288,21 +286,20 @@ class VarianceExplanationContractTests(unittest.TestCase):
 
     def test_non_finite_numbers_and_confirmed_low_confidence_are_rejected(self):
         for value in ("NaN", "Infinity", "-Infinity"):
-            with self.subTest(value=value):
-                with self.assertRaises(ValueError):
-                    Baseline(actual=value, reference=Decimal("100"), reference_name="Budget")
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                Baseline(actual=value, reference=Decimal(100), reference_name="Budget")
 
         with self.assertRaises(ValueError):
             VarianceExplanation(
                 baseline=Baseline(
-                    actual=Decimal("120"), reference=Decimal("100"), reference_name="Budget"
+                    actual=Decimal(120), reference=Decimal(100), reference_name="Budget"
                 ),
-                materiality=Materiality(absolute_threshold=Decimal("10")),
+                materiality=Materiality(absolute_threshold=Decimal(10)),
                 breakdown=("OPEX",),
                 drivers=(
                     Driver(
                         name="Serviços contratados",
-                        impact=Decimal("20"),
+                        impact=Decimal(20),
                         evidence=("Razão analítica",),
                         status=DriverStatus.CONFIRMED,
                     ),

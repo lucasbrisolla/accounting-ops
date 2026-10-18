@@ -8,11 +8,10 @@ referências ou regras de surface drift.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-import re
-
 
 CONTRACT_VERSION = "1.0"
 

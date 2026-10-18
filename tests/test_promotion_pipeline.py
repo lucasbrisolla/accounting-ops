@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 
+from scripts.accounting_ops_product_contract import PromotionDestination
 from scripts.promotion_pipeline import (
     EditorialStatus,
     PromotionConfidence,
@@ -13,7 +14,6 @@ from scripts.promotion_pipeline import (
     load_promotion_record,
     register_promotion,
 )
-from scripts.accounting_ops_product_contract import PromotionDestination
 
 
 class PromotionPipelineTests(unittest.TestCase):

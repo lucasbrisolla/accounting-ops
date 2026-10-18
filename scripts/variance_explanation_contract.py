@@ -8,10 +8,11 @@ recalcular a explicação.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from enum import Enum
-from typing import Iterable, TypeVar
+from typing import TypeVar
 
 
 class DriverStatus(str, Enum):
@@ -57,7 +58,7 @@ EnumT = TypeVar("EnumT", bound=Enum)
 
 def _as_decimal(value: object, field_name: str) -> Decimal:
     if isinstance(value, bool):
-        raise ValueError(f"{field_name} precisa ser numérico.")
+        raise TypeError(f"{field_name} precisa ser numérico.")
     try:
         decimal_value = Decimal(str(value))
     except (InvalidOperation, TypeError, ValueError) as error:
@@ -83,7 +84,7 @@ def _as_texts(values: Iterable[str] | str, field_name: str) -> tuple[str, ...]:
     normalized: list[str] = []
     for value in values:
         if not isinstance(value, str):
-            raise ValueError(f"{field_name} precisa conter textos.")
+            raise TypeError(f"{field_name} precisa conter textos.")
         stripped = value.strip()
         if stripped:
             normalized.append(stripped)
@@ -123,7 +124,7 @@ class Baseline:
     def variance_percent(self) -> Decimal | None:
         if self.reference == 0:
             return None
-        return (self.variance / self.reference * Decimal("100")).quantize(Decimal("0.01"))
+        return (self.variance / self.reference * Decimal(100)).quantize(Decimal("0.01"))
 
 
 @dataclass(frozen=True)
@@ -147,7 +148,7 @@ class Materiality:
                 raise ValueError("percentage_threshold não pode ser negativo.")
             object.__setattr__(self, "percentage_threshold", threshold)
         if not isinstance(self.decision_relevance, str):
-            raise ValueError("decision_relevance precisa ser texto.")
+            raise TypeError("decision_relevance precisa ser texto.")
         object.__setattr__(self, "decision_relevance", self.decision_relevance.strip())
         if self.decision_relevant is not None and not isinstance(self.decision_relevant, bool):
             raise ValueError("decision_relevant precisa ser verdadeiro, falso ou ausente.")
@@ -251,11 +252,11 @@ class VarianceExplanation:
 
     def __post_init__(self) -> None:
         if not isinstance(self.baseline, Baseline):
-            raise ValueError("baseline precisa ser um Baseline.")
+            raise TypeError("baseline precisa ser um Baseline.")
         if not isinstance(self.materiality, Materiality):
-            raise ValueError("materiality precisa ser uma Materiality.")
+            raise TypeError("materiality precisa ser uma Materiality.")
         if not isinstance(self.action, Action):
-            raise ValueError("action precisa ser uma Action.")
+            raise TypeError("action precisa ser uma Action.")
 
         breakdown = _as_texts(self.breakdown, "breakdown")
         drivers = tuple(self.drivers)
@@ -324,7 +325,7 @@ class VarianceExplanation:
     def reconciliation(self) -> Reconciliation:
         if any(driver.impact is None for driver in self.drivers):
             return Reconciliation.INCOMPLETE
-        total = sum((driver.impact for driver in self.drivers), Decimal("0"))
+        total = sum((driver.impact for driver in self.drivers), Decimal(0))
         if total == self.baseline.variance:
             return Reconciliation.RECONCILED
         return Reconciliation.UNRECONCILED
@@ -394,7 +395,7 @@ __all__ = [
     "DriverStatus",
     "ExplanationStatus",
     "Materiality",
-    "Recurrence",
     "Reconciliation",
+    "Recurrence",
     "VarianceExplanation",
 ]
